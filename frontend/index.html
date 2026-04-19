@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResilientPath Tracking</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="map"></div>
+    
+    <div class="sidebar frosted-glass">
+        <h2 class="sidebar-title">Routes</h2>
+        <ul id="route-selector">
+            <li class="route-btn active" data-route="all">
+                <span class="route-dot" style="background:linear-gradient(135deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#c77dff)"></span>
+                Show All Routes
+            </li>
+            <li class="route-btn" data-route="bus_Gandhipuram">
+                <span class="route-dot" style="background:#ff6b6b"></span>
+                Neelambur → Gandhipuram
+            </li>
+            <li class="route-btn" data-route="bus_Tiruppur">
+                <span class="route-dot" style="background:#ffd93d"></span>
+                Neelambur → Tiruppur
+            </li>
+            <li class="route-btn" data-route="bus_Pollachi">
+                <span class="route-dot" style="background:#6bcb77"></span>
+                Neelambur → Pollachi
+            </li>
+            <li class="route-btn" data-route="bus_Annur">
+                <span class="route-dot" style="background:#4d96ff"></span>
+                Neelambur → Annur
+            </li>
+            <li class="route-btn" data-route="bus_Singanallur">
+                <span class="route-dot" style="background:#c77dff"></span>
+                Neelambur → Singanallur
+            </li>
+        </ul>
+    </div>
+    
+    <div class="dashboard frosted-glass">
+        <h1 class="logo">ResilientPath <span>AI</span></h1>
+        
+        <div class="system-status">
+            <div class="status-indicator">
+                <span id="health-dot" class="dot green"></span>
+                <span id="health-text">Online - Live GPS</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div id="health-bar" class="progress-bar green-bar"></div>
+            </div>
+        </div>
+
+
+        <div class="active-buses frosted-inner">
+            <h2>Active Tracking</h2>
+            <ul id="bus-list">
+                <!-- Injected via JS -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
